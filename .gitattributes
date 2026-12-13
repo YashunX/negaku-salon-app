@@ -1,0 +1,5 @@
+# Do not render removed local configuration as a text diff.
+/backend/.env.local -diff
+/frontend/.env.local -diff
+/backend/config/master.key -diff
+/backend/config/credentials.yml.enc -diff

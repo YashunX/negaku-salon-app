@@ -3,3 +3,11 @@
 node_modules
 /.bundle
 /.bundle
+
+# Local configuration and Rails credentials
+.env
+.env.*
+!.env.example
+/backend/config/*.key
+/backend/config/credentials/*.key
+/backend/config/credentials.yml.enc
