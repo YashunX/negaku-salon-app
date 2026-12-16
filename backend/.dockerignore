@@ -1,0 +1,6 @@
+.env
+.env.*
+config/*.key
+config/credentials/*.key
+config/credentials.yml.enc
+config/credentials/*.yml.enc

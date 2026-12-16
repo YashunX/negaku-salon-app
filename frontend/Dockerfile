@@ -6,6 +6,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 
 COPY . .
 ENV NODE_OPTIONS=--openssl-legacy-provider
+ARG REACT_APP_API_URL
 RUN npm run build
 
 FROM node:20-alpine

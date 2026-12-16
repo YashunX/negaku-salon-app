@@ -10,26 +10,10 @@
 ### 1.環境変数ファイルの作成
 
 ```bash
-touch backend/.env.local
-```
-例
-```bash
-DB_HOST=db
-DB_USER=root
-DB_PASSWORD=password
-DB_NAME=salon_development
-RAILS_MASTER_KEY=********
+touch backend/.env.local frontend/.env.local
 ```
 
-
-```bash
-touch frontend/.env.local
-```
-例
-```bash
-REACT_APP_API_URL=http://localhost:3500
-```
-具体的には、先輩チームメンバーに記述する内容を聞く。
+Docker Compose のローカル起動では、DB と API の接続設定は `docker-compose.yml` で指定しています。個別に設定が必要な場合だけ、手元の環境変数ファイルに追加してください。
 
 ### 2.イメージ作成,Docker起動
 
@@ -71,7 +55,8 @@ source ~/.bashrc
 - MySQLデータベースはポート 3306 で接続可能
 
 ### 6. 本番デプロイ
-AWS App Runner を使う場合は、.env.local は不要。環境変数はAWSコンソールに設定する。
+本番では、デプロイ先の環境変数に `DATABASE_URL`、`SECRET_KEY_BASE`、`JWT_SECRET` を設定してください。`SECRET_KEY_BASE` と `JWT_SECRET` にはそれぞれ独立した値を使用してください。
+フロントエンドのビルド環境には、バックエンドのURLを `REACT_APP_API_URL` として設定してください。
 
 ## その他コマンド
 - コンテナの停止（コンテナは残る）

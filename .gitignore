@@ -11,3 +11,4 @@ node_modules
 /backend/config/*.key
 /backend/config/credentials/*.key
 /backend/config/credentials.yml.enc
+/backend/config/credentials/*.yml.enc
